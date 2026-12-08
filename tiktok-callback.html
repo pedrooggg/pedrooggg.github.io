@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autorización completada · Qué hay detrás</title><link rel="stylesheet" href="estilo.css"></head><body>
+<h1>Autorización recibida</h1>
+<p id="msg">Procesando…</p>
+<script>
+const p=new URLSearchParams(location.search);
+document.getElementById('msg').textContent = p.get('code')
+  ? 'Listo. Ya puedes cerrar esta página y volver a la conversación.'
+  : ('No se recibió autorización' + (p.get('error') ? ': ' + p.get('error') : '.'));
+</script></body></html>
